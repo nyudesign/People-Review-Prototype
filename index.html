@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="dropdown.css">
   <link rel="stylesheet" href="rekap.css">
+  <link rel="stylesheet" href="collab-feedback.css">
 </head>
 <body>
   <aside class="sidebar">
@@ -63,6 +64,7 @@
             <!-- Nama tab atas permintaan user (Figma: "BeS oleh Nominee 360" / "Penilaian BeS 360") -->
             <button type="button" role="tab" class="htab dot" data-tab="nominee" aria-selected="false">Penilai 360 Anda</button>
             <button type="button" role="tab" class="htab dot" data-tab="bes" aria-selected="false">Menilai Rekan 360</button>
+            <button type="button" role="tab" class="htab" data-tab="cf" aria-selected="false">Collaborative Feedback</button>
           </div>
           <div class="hpanel" id="tab-diri">
             <!-- Figma Desktop 1672: kartu Data Diri + tipe jabatan KPI -->
@@ -80,6 +82,49 @@
           </div>
           <div class="hpanel people-grid" id="tab-nominee" hidden></div>
           <div class="hpanel people-grid" id="tab-bes" hidden></div>
+          <!-- Figma Redesign-Evaluee → "Collaborative Feedback" (Desktop 1852–1863); logika di collab-feedback.js -->
+          <div class="hpanel cf" id="tab-cf" hidden>
+            <div class="cf-top">
+              <div class="cf-seg" role="tablist" aria-label="Collaborative Feedback" id="cfSeg">
+                <button type="button" role="tab" data-cf="give" aria-selected="true">Beri Feedback</button>
+                <button type="button" role="tab" data-cf="sent" aria-selected="false">Terkirim<span class="cf-count" id="cfSentCount"></span></button>
+                <button type="button" role="tab" data-cf="received" aria-selected="false">Untuk Saya<span class="cf-count" id="cfRecvCount"></span></button>
+              </div>
+              <p class="cf-full" id="cfFull" hidden><i data-icon="lets-icons:check-ring-round"></i>Kuota Collaborative Feedback sudah terpakai seluruhnya.</p>
+              <div class="cf-filters" id="cfFilters" role="radiogroup" aria-label="Filter feedback" hidden>
+                <button type="button" role="radio" data-grade="" aria-checked="true">Semua Feedback</button>
+                <button type="button" role="radio" data-grade="up" aria-checked="false">Apresiasi</button>
+                <button type="button" role="radio" data-grade="down" aria-checked="false">Perlu Perbaikan</button>
+              </div>
+            </div>
+            <div class="cf-give" id="cfGive">
+              <div class="cf-quota">
+                <span class="cf-quota-ico"><i data-icon="mdi:handshake-outline"></i></span>
+                <div class="cf-quota-text"><b>Berikan feedback kepada rekan kerja Anda</b><small>Setiap feedback bernilai <strong>6 poin</strong> untuk realisasi Community Involvement (Collaborative Feedback).</small></div>
+                <div class="cf-quota-val"><small>Kuota terpakai</small><span><span class="cf-bar" role="progressbar" aria-label="Kuota terpakai" aria-valuemin="0" id="cfBar"><i></i></span><b id="cfQuota"></b></span></div>
+              </div>
+              <div class="cf-field">
+                <label for="cfSearch" class="cf-label">Nama/Nomor Pekerja</label>
+                <div class="cf-search-wrap" id="cfSearchWrap">
+                  <label class="search"><i data-icon="material-symbols:search-rounded"></i><input type="search" id="cfSearch" autocomplete="off" placeholder="Isi nama/nomor Pekerja yang Anda ingin memberikan feedback" aria-controls="cfResults" aria-expanded="false"></label>
+                  <div class="cf-results" id="cfResults" hidden></div>
+                </div>
+                <div class="cf-picked" id="cfPicked" hidden></div>
+              </div>
+              <div class="cf-field cf-grow">
+                <div class="cf-grade-row">
+                  <span class="cf-label" id="cfGradeLabel">Umpan Balik Anda</span>
+                  <div class="cf-grades" role="radiogroup" aria-labelledby="cfGradeLabel">
+                    <button type="button" role="radio" class="cf-grade up" data-grade="up" aria-checked="false" disabled><i data-icon="mdi:thumb-up"></i>Apresiasi</button>
+                    <button type="button" role="radio" class="cf-grade down" data-grade="down" aria-checked="false" disabled><i data-icon="mdi:thumb-down"></i>Perlu Perbaikan</button>
+                  </div>
+                </div>
+                <textarea id="cfText" placeholder="Tuliskan feedback yang spesifik dan membangun…" aria-labelledby="cfGradeLabel" disabled></textarea>
+              </div>
+              <div class="cf-act"><button type="button" class="btn" id="cfSend" disabled>Kirim Feedback</button></div>
+            </div>
+            <div class="cf-list" id="cfList" hidden></div>
+          </div>
         </div>
         <aside class="home-right">
           <h2>Individual Contributory</h2>
@@ -282,6 +327,34 @@
     </form>
   </dialog>
 
+  <!-- Collaborative Feedback: konfirmasi kirim (Desktop 1858), terkirim (1859), hapus pekerja (1860) -->
+  <dialog id="cfConfirmDlg" class="rk-dlg">
+    <form method="dialog">
+      <span class="rk-dlg-ico"><i data-icon="material-symbols:warning-outline-rounded"></i></span>
+      <h2>Apakah Anda yakin untuk mengirimkan feedback ini?</h2>
+      <p class="muted">Periksa kembali feedback Anda sebelum mengirimkan kepada yang bersangkutan</p>
+      <button value="yes" class="btn">Ya</button>
+      <button value="no" class="btn-outline">Tidak</button>
+    </form>
+  </dialog>
+  <dialog id="cfSentDlg" class="rk-dlg">
+    <form method="dialog">
+      <span class="rk-dlg-ico"><i data-icon="material-symbols:check-rounded"></i></span>
+      <h2>Feedback Anda<br>sudah terkirim!</h2>
+      <p class="muted">Silakan untuk kembali ke Beranda</p>
+      <button class="btn">Kembali ke Beranda</button>
+    </form>
+  </dialog>
+  <dialog id="cfDelDlg" class="rk-dlg">
+    <form method="dialog">
+      <span class="rk-dlg-ico"><i data-icon="material-symbols:warning-outline-rounded"></i></span>
+      <h2>Apakah Anda yakin untuk menghapus pekerja ini?</h2>
+      <p class="muted">Feedback yang anda isi akan kembali<br>seperti semula</p>
+      <button value="yes" class="btn">Ya</button>
+      <button value="no" class="btn-outline">Tidak</button>
+    </form>
+  </dialog>
+
   <!-- Desktop 1644: Simpan -->
   <dialog id="savedDlg" class="rk-dlg">
     <form method="dialog">
@@ -362,6 +435,7 @@
   <script src="profile.js"></script>
   <script src="review.js"></script>
   <script src="app.js"></script>
+  <script src="collab-feedback.js"></script>
   <script src="rekap.js"></script>
   <script src="persetujuan.js"></script>
   <script src="dropdown.js"></script>

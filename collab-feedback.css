@@ -1,0 +1,93 @@
+/* Tab Beranda "Collaborative Feedback" (Figma Redesign-Evaluee, Desktop 1852–1863). Ukuran Figma pada lebar 1920. */
+.hpanel.cf { gap: 12px; }
+.cf-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* Segmented Beri Feedback / Terkirim / Untuk Saya */
+.cf-seg { display: flex; }
+.cf-seg button { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 17px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: clamp(12px, 1vw, 16px); }
+.cf-seg button + button { margin-left: -1px; }
+.cf-seg button:first-child { border-radius: 8px 0 0 8px; }
+.cf-seg button:last-child { border-radius: 0 8px 8px 0; }
+.cf-seg button:hover:not([aria-selected="true"]) { background: #f1f8fc; }
+.cf-seg button[aria-selected="true"] { position: relative; background: #cde6fe; border-color: #b2d3e6; color: #02638f; font-weight: 500; }
+.cf-count { min-width: 28px; padding: 4px 6px; border-radius: 4px; background: #ecf4f9; color: var(--primary-dark); font-size: clamp(11px, 0.875vw, 14px); font-weight: 500; line-height: 1.5; text-align: center; }
+.cf-seg [aria-selected="true"] .cf-count { background: #255774; color: #fdfdfd; }
+
+/* Notifikasi kuota penuh (Desktop 1863) */
+.cf-full { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0 14px; background: #eef7ec; border: 1px solid #d6ebd3; border-radius: 8px; color: #2e7d32; }
+.cf-full .ico { font-size: 18px; }
+
+/* Filter Semua Feedback / Apresiasi / Perlu Perbaikan */
+.cf-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.cf-filters button { padding: 8px 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+.cf-filters button:hover:not([aria-checked="true"]) { background: #f1f8fc; }
+.cf-filters [aria-checked="true"] { background: #e3eff6; border-color: var(--primary); color: var(--primary-dark); font-weight: 500; }
+
+.cf-give { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.cf-quota { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; background: #f4f8fc; border: 1px solid var(--line); border-radius: 14px; }
+.cf-quota-ico { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(25,58,77,.1); color: var(--primary); font-size: 22px; }
+.cf-quota-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cf-quota-text b { color: #060f13; }
+.cf-quota-text small, .cf-quota-val small { font-size: clamp(10px, 0.75vw, 12px); color: var(--muted); }
+.cf-quota-text strong { color: var(--ink); }
+.cf-quota-val { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; }
+.cf-quota-val > span { display: flex; align-items: center; gap: 8px; }
+.cf-quota-val b { color: #060f13; white-space: nowrap; }
+.cf-bar { width: 55px; height: 6px; border-radius: 3px; background: #e3eaf2; overflow: hidden; }
+.cf-bar i { display: block; height: 100%; border-radius: 3px; background: var(--primary); transition: width .3s; }
+
+.cf-field { display: flex; flex-direction: column; gap: 8px; }
+.cf-label { font-weight: 500; }
+.cf-search-wrap { position: relative; }
+.cf-search-wrap .search input::placeholder { color: var(--muted); }
+.cf-search-wrap .search:has(input:disabled) { cursor: not-allowed; }
+.cf-search-wrap .search input:disabled { cursor: not-allowed; }
+/* Popover hasil pencarian (Figma: Dropdown/Open) */
+.cf-results { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; max-height: 272px; overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(25,58,77,.12); }
+.cf-res { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 16px; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; }
+.cf-res:last-child { border-bottom: 0; }
+.cf-res:hover, .cf-res:focus-visible { background: #ecf4f9; outline: 0; }
+.cf-res > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.cf-res b { font-weight: 400; font-size: clamp(12px, 1vw, 16px); }
+.cf-res small { color: #9bb0ca; font-size: clamp(11px, 0.812vw, 13px); }
+.cf-res .cf-av { width: 24px; height: 24px; font-size: 10px; }
+.cf-empty { margin: 0; padding: 14px 16px; }
+
+.cf-av { display: inline-grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #b2d3e6; color: var(--ink); font-size: clamp(10px, 0.75vw, 12px); font-weight: 500; }
+.cf-picked { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #fdfdfd; border: 1px solid var(--line); border-radius: 12px; }
+.cf-picked > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cf-picked b { color: #060f13; }
+.cf-picked small { font-size: clamp(10px, 0.75vw, 12px); color: #466386; }
+.cf-picked .btn-outline { border-radius: 8px; padding: 8px 12px; }
+
+/* Apresiasi / Perlu Perbaikan: abu-abu (belum pilih pekerja) → outline berwarna → terisi saat dipilih */
+.cf-grow { flex: 1; min-height: 0; }
+.cf-grade-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cf-grades { display: flex; gap: 12px; }
+.cf-grade { display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: clamp(140px, 10.2vw, 195px); height: 44px; padding: 0 16px; background: #fff; border: 1px solid; border-radius: 10px; font-weight: 500; }
+.cf-grade.up { color: #18a32b; }
+.cf-grade.down { color: #ea3f3f; }
+.cf-grade.up[aria-checked="true"] { background: #18a32b; border-color: #18a32b; color: #f0fdf4; }
+.cf-grade.down[aria-checked="true"] { background: #ea3f3f; border-color: #ea3f3f; color: #fff5f5; }
+.cf-grade:hover:not(:disabled):not([aria-checked="true"]) { background: #f7faf9; }
+.cf-grade:disabled { opacity: .5; border-color: var(--line); color: #466386; cursor: not-allowed; }
+.cf-grade:disabled .ico { color: var(--muted); }
+.cf-grow textarea { flex: 1; min-height: 120px; resize: vertical; padding: 11px 13px; background: #fff; border: 1px solid var(--line); border-radius: 4px; font: inherit; color: var(--ink); }
+.cf-grow textarea::placeholder { color: var(--muted); }
+.cf-grow textarea:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+.cf-grow textarea:disabled { background: var(--panel); cursor: not-allowed; }
+.cf-act { display: flex; justify-content: flex-end; }
+
+/* Daftar Terkirim / Untuk Saya (Desktop 1861–1862) */
+.cf-list { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.cf-item { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.cf-item-head { display: flex; align-items: center; gap: 10px; }
+.cf-item-head > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cf-item-head b { color: #060f13; }
+.cf-item-head small { font-size: clamp(10px, 0.75vw, 12px); color: #9bb0ca; }
+.cf-item p { margin: 0; color: #466386; font-size: clamp(11px, 0.812vw, 13px); white-space: pre-line; }
+.cf-chip { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; padding: 3px 8px; border-radius: 6px; font-size: clamp(10px, 0.75vw, 12px); font-weight: 500; }
+.cf-chip.up { background: var(--ok-bg); color: var(--ok-ink); }
+.cf-chip.up .ico { color: #22c55e; }
+.cf-chip.down { background: #fff0f0; color: #c42b30; }
+.cf-chip.down .ico { color: #ea3f3f; }
