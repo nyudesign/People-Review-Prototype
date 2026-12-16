@@ -84,8 +84,10 @@ function cfRenderList() {
       </div>
       <p>${esc(f.text)}</p>
     </article>`).join('')
-    || emptyState('fluent:comment-error-24-regular', sent ? 'Belum ada feedback yang Anda kirim' : 'Belum ada feedback untuk Anda',
-      cfFilter ? `Tidak ada feedback ${CF_GRADE[cfFilter].label}` : (sent ? 'Feedback yang Anda kirim akan muncul di sini' : 'Feedback dari rekan kerja akan muncul di sini'));
+    || (cfFilter
+      ? emptyState('fluent:comment-error-24-regular', `Tidak ada feedback ${CF_GRADE[cfFilter].label}`, 'Pilih Semua Feedback untuk melihat feedback lainnya')
+      : emptyState('fluent:comment-error-24-regular', sent ? 'Belum ada feedback yang Anda kirim' : 'Belum ada feedback untuk Anda',
+        sent ? 'Feedback yang Anda kirim akan muncul di sini' : 'Feedback dari rekan kerja akan muncul di sini'));
 }
 
 // Pencarian gabungan nama/nomor pekerja (Desktop 1853): hasil muncul di popover di bawah kolom pencarian.
